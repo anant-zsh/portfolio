@@ -12,15 +12,15 @@ function App() {
   return (
     <>
       <FixedLinks />
-      <div className="h-screen overflow-y-auto overscroll-none bg-[hsl(0,0%,0%)]">
+      <div className="h-screen scroll-smooth overflow-y-auto overscroll-none bg-[rgb(33,3,64)]">
         <Header />
         <div className="mx-[11vw]">
           <Hero />
           <About />
           <Projects />
-          <Experience />
+          {/* <Experience /> */}
           <Contact />
-          <Socials />
+          {/* <Socials /> */}
           <Footer />
         </div>
       </div>

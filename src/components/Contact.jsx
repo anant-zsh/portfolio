@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { p } from "framer-motion/client";
 
 const Contact = () => {
-  const [isSubmiting, setIsSubmiting] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -11,104 +11,203 @@ const Contact = () => {
     message: "",
   });
 
-  function handleChange(e) {
+  const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  }
 
-  function handleSubmit(e) {
-    console.log(e);
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmiting(true);
-    // Simulate form submission
+
+    setIsSubmitting(true);
+
+    // TODO: Send form
+
     setTimeout(() => {
-      setIsSubmiting(false);
-      setFormData({ name: "", email: "", subject: "", message: "" });
+      setIsSubmitting(false);
+
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
     }, 1500);
-  }
+  };
+
+  const inputStyle = `
+    w-full
+    rounded-xl
+    border
+    border-white/10
+    bg-[#171717]/60
+    px-5
+    py-4
+    text-white
+    font-body
+    placeholder:text-gray-500
+    outline-none
+    transition-all
+    duration-300
+    focus:border-cyan-400
+    focus:bg-[#1b1b1b]
+  `;
 
   return (
-    <div className="mt-40 mb-40 text-[#C8B1E4]">
-      <h2 className="px-5 py-2 w-full font-main-semibold md:text-8xl text-7xl rounded-lg bg-gradient-to-r from-[#9B72CF] to-[#C8B1E4] bg-clip-text text-transparent">
-        Contact
-      </h2>
+    <section id="contact" className="mt-40 md:mt-60 px-5 md:px-10 scroll-mt-28">
+      {/* Heading */}
 
-      <div className="flex flex-col justify-center items-center gap-5 lg:w-[50vw] mx-auto mt-5">
-        <p className="text-[18px] font-body text-center">
-          Whether you have a project idea, a question, or just want to chat, I'm
-          all ears. Drop me a message, and I'll get back to you as soon as
-          possible!
-        </p>
-        <p className="text-[20px] font-body-semibold text-[#FFD700]">Let's connect!</p>
-      </div>
-
-      <form
-        className="flex flex-col gap-10 mt-5 md:w-[40vw] mx-auto"
-        onSubmit={handleSubmit}
+      <motion.h2
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="font-main text-6xl md:text-[5vw] text-white"
       >
-        <input
-          onChange={handleChange}
-          id="name"
-          name="name"
-          type="text"
-          value={formData.name}
-          required
-          className="border-b focus:outline-none"
-          placeholder="Name"
-        />
-        <input
-          onChange={handleChange}
-          id="email"
-          name="email"
-          type="email"
-          required
-          pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
-          value={formData.email}
-          className="border-b focus:outline-none"
-          placeholder="E-mail"
-        />
-        <input
-          onChange={handleChange}
-          id="subject"
-          name="subject"
-          type="text"
-          required
-          value={formData.subject}
-          className="border-b focus:outline-none"
-          placeholder="Subject"
-        />
-        <textarea
-          onChange={handleChange}
-          id="message"
-          name="message"
-          type="text"
-          required
-          rows={5}
-          value={formData.message}
-          className="resize-none border-b focus:outline-none"
-          placeholder="Type your message here..."
-        />
+        Contact
+      </motion.h2>
 
-          <motion.button
-            className={` rounded-lg w-full py-2 font-nav text-[#F4EFFA] cursor-pointer ` + (isSubmiting ? 'bg-[#532B88] hover:bg-[#532B88]' : ' bg-[#532B88] hover:bg-[#532B88]')}
-            disabled={isSubmiting}
-            initial={{ x: 0, y: 0, boxShadow: "0px 0px 0px 0px #9B72CF" }}
-            animate={{ x: 0, y: 0, boxShadow: "0px 0px 0px 0px #9B72CF" }}
-            whileHover={{
-              x: 5,
-              y: -5,
-              boxShadow: "-5px 5px 0px 0px #9B72CF",
-            }}
-            whileTap={{ x: 0, y: 0 }}
-            transition={{ stiffness: 300 }}
-            type="submit"
-          >
-            {!isSubmiting ? 'Send ' : 'Sending '}
-            <i className="fa-solid fa-share text-sm"></i>
-          </motion.button>
+      <div className="mt-2 max-w-7xl">
+        {/* LEFT PANEL */}
 
-      </form>
+        <motion.div
+          initial={{ opacity: 0, x: -25 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45 }}
+          className="
+            rounded-2xl
+            p-8
+            h-fit
+          "
+        >
+          <p className="font-nav tracking-widest uppercase text-cyan-400 text-sm">
+            Get In Touch
+          </p>
+
+          <h3 className="mt-4 font-main-semibold text-4xl text-white leading-tight">
+            Let's build
+            <br />
+            something together.
+          </h3>
+
+          <p className="mt-6 text-gray-300 font-body leading-8">
+            I'm always interested in discussing backend engineering, distributed
+            systems, open-source, or new opportunities. Whether you have a
+            project, a question, or simply want to connect, I'd love to hear
+            from you.
+          </p>
+
+          <motion.div
+  initial={{ opacity: 0, y: 15 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{ duration: 0.5 }}
+  className="mt-14 flex items-center justify-between"
+>
+  {/* Left Side */}
+
+  <motion.div
+    animate={{
+      x: [0, -10, 0],
+      rotate: [0, -3, 0],
+    }}
+    transition={{
+      duration: 2,
+      repeat: Infinity,
+      ease: "easeInOut",
+    }}
+    className="flex items-center gap-4"
+  >
+    <svg
+      width="130"
+      height="80"
+      viewBox="0 0 130 80"
+      fill="none"
+    >
+      <path
+        d="M125 12 C82 8 58 25 48 50 C42 65 22 66 8 58"
+        stroke="#22d3ee"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+
+      <path
+        d="M16 50 L7 58 L18 66"
+        stroke="#22d3ee"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+
+    <div>
+      <p className="font-main-semibold text-2xl text-white">
+        Everything you need is over there.
+      </p>
+
+      <p className="mt-2 max-w-[180px] font-body leading-7 text-gray-300">
+        Follow my socials.
+      </p>
     </div>
+  </motion.div>
+
+  {/* Right Side */}
+
+  <motion.div
+    animate={{
+      x: [0, 10, 0],
+      rotate: [0, 3, 0],
+    }}
+    transition={{
+      duration: 2,
+      repeat: Infinity,
+      ease: "easeInOut",
+      delay: 0.3,
+    }}
+    className="flex items-center gap-4"
+  >
+    <div className="text-right">
+      <p className="font-main-semibold text-2xl text-white">
+        Wanna conect?
+      </p>
+
+      <p className="mt-2 max-w-[180px] font-body leading-7 text-gray-300">
+        It's always available up there.
+      </p>
+    </div>
+
+    <svg
+      width="130"
+      height="80"
+      viewBox="0 0 130 80"
+      fill="none"
+    >
+      <path
+        d="M5 58 C48 66 72 65 82 50 C92 25 112 8 125 12"
+        stroke="#22d3ee"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+
+      <path
+        d="M115 6 L125 12 L117 22"
+        stroke="#22d3ee"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  </motion.div>
+
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
   );
 };
 

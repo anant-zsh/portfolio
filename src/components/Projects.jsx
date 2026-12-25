@@ -1,233 +1,276 @@
-import React, { useState } from "react";
+// import React from "react";
+// import { motion } from "framer-motion";
+
+// const cardVariants = {
+//   rest: {
+//     y: 0,
+//   },
+//   hover: {
+//     y: -8,
+//     transition: {
+//       duration: 0.3,
+//       ease: "easeOut",
+//     },
+//   },
+// };
+
+// const imageVariants = {
+//   rest: {
+//     scale: 1,
+//   },
+//   hover: {
+//     scale: 1.05,
+//     transition: {
+//       duration: 0.45,
+//       ease: "easeOut",
+//     },
+//   },
+// };
+
+// const overlayVariants = {
+//   rest: {
+//     backgroundColor: "rgba(33,3,64,.30)",
+//   },
+//   hover: {
+//     backgroundColor: "rgba(33,3,64,.80)",
+//     transition: {
+//       duration: 0.3,
+//     },
+//   },
+// };
+
+// const revealVariants = {
+//   rest: {
+//     opacity: 0,
+//     y: 20,
+//   },
+//   hover: {
+//     opacity: 1,
+//     y: 0,
+//     transition: {
+//       delay: 0.08,
+//       duration: 0.3,
+//       ease: "easeOut",
+//     },
+//   },
+// };
+
+// const Projects = () => {
+//   const projects = [
+//     {
+//       title: "In-Memory Database",
+//       description:
+//         "Developed an in-memory key-value database with support for persistence, concurrent clients, and efficient data retrieval. The project focuses on fast access, reliable storage, and handling multiple requests at the same time.",
+//       tech: ["Go", "TCP Sockets", "Goroutines", "File I/O"],
+//       image: "/projectpreview/p4.png",
+//       demo: "#",
+//       github: "#",
+//     },
+//     {
+//       title: "Distributed File Storage",
+//       description:
+//         "Designed a distributed storage system that splits files into chunks and stores them across multiple nodes. It supports replication and recovery, allowing files to remain available even when individual nodes become unavailable.",
+//       tech: ["Go", "gRPC", "Docker", "Redis"],
+//       image: "/projectpreview/p5.png",
+//       demo: "#",
+//       github: "#",
+//     },
+//     {
+//       title: "MLOps Platform",
+//       description:
+//         "Built a platform to automate the machine learning workflow from training to deployment. It handles versioning, experiment tracking, and model serving, making it easier to train, test, and deploy models without repeating manual steps.",
+//       tech: ["Python", "Docker", "Kubernetes", "MLflow"],
+//       image: "/projectpreview/p6.png",
+//       demo: "#",
+//       github: "#",
+//     },
+//   ];
+
+//   return (
+//     <section
+//       id="projects"
+//       className="mt-36 md:mt-60 px-5 md:px-10 scroll-mt-28"
+//     >
+//       <motion.h2
+//         initial={{ opacity: 0, y: 12 }}
+//         whileInView={{ opacity: 1, y: 0 }}
+//         viewport={{ once: true }}
+//         transition={{ duration: 0.5 }}
+//         className="font-main text-6xl md:text-[5vw] text-white"
+//       >
+//         Projects
+//       </motion.h2>
+
+//       <div className="grid lg:grid-cols-3 gap-5 mt-10">
+//         {projects.map((project) => (
+//           <motion.div
+//             key={project.title}
+//             variants={cardVariants}
+//             initial="rest"
+//             animate="rest"
+//             whileHover="hover"
+//             className="relative h-[450px] overflow-hidden rounded-2xl cursor-pointer"
+//           >
+//             {/* Background */}
+
+//             <motion.img
+//               variants={imageVariants}
+//               src={project.image}
+//               alt={project.title}
+//               className="absolute inset-0 h-full w-full object-cover"
+//             />
+
+//             {/* Overlay */}
+
+//             <motion.div
+//               variants={overlayVariants}
+//               className="absolute inset-0"
+//             />
+
+//              <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-transparent" />
+
+//             {/* Card Content */}
+
+//             <div className="absolute inset-0 p-7 flex flex-col justify-between">
+//               {/* Top Content (Part 2) */}
+
+//               <div>
+//                 {/* Title & Tech */}
+
+//                 <motion.div>
+//                   <h3 className="font-main-semibold text-3xl text-white">
+//                     {project.title}
+//                   </h3>
+
+//                   <p className="mt-3 text-sm text-gray-300 font-nav">
+//                     {project.tech.join(" • ")}
+//                   </p>
+//                 </motion.div>
+
+//                 {/* Description */}
+
+//                 <motion.div variants={revealVariants} className="mt-8">
+//                   <p className="font-body text-[16px] leading-7 text-gray-300">
+//                     {project.description}
+//                   </p>
+//                 </motion.div>
+//               </div>
+
+//               {/* Bottom Buttons */}
+
+//               <motion.div variants={revealVariants} className="flex gap-4">
+//                 <motion.a
+//                   href={project.demo}
+//                   target="_blank"
+//                   rel="noopener noreferrer"
+//                   whileHover={{
+//                     x: 4,
+//                     y: -4,
+//                     backgroundColor: "rgba(34,211,238,.08)",
+//                     boxShadow: "-4px 4px 0px rgba(34,211,238,1)",
+//                   }}
+//                   whileTap={{
+//                     x: 0,
+//                     y: 0,
+//                   }}
+//                   transition={{
+//                     duration: 0.2,
+//                   }}
+//                   className="inline-flex items-center gap-2 rounded-full border border-cyan-400 px-5 py-2 font-nav text-cyan-400"
+//                 >
+//                   Demo
+//                   <i className="fa-solid fa-arrow-up-right-from-square text-xs" />
+//                 </motion.a>
+
+//                 <motion.a
+//                   href={project.github}
+//                   target="_blank"
+//                   rel="noopener noreferrer"
+//                   whileHover={{
+//                     x: 4,
+//                     y: -4,
+//                     backgroundColor: "rgba(34,211,238,.08)",
+//                     boxShadow: "-4px 4px 0px rgba(34,211,238,1)",
+//                   }}
+//                   whileTap={{
+//                     x: 0,
+//                     y: 0,
+//                   }}
+//                   transition={{
+//                     duration: 0.2,
+//                   }}
+//                   className="inline-flex items-center gap-2 rounded-full border border-cyan-400 px-5 py-2 font-nav text-cyan-400"
+//                 >
+//                   Code
+//                   <i className="fa-brands fa-github" />
+//                 </motion.a>
+//               </motion.div>
+//             </div>
+//           </motion.div>
+//         ))}
+//       </div>
+//     </section>
+//   );
+// };
+
+// export default Projects;
+
+
+import React from "react";
 import { motion } from "framer-motion";
 
 const Projects = () => {
-  const [projectType, setProjectType] = useState("All");
-
-  const projects = [
-    {
-      title: "E-Commerce Platform Redesign",
-      description:
-        "Revamped an online store with a seamless front-end and robust back-end, enhancing user experience and performance.",
-      impact:
-        "Boosted conversion rates by 20% and scaled to support 10,000+ monthly users.",
-      features: [
-        "Responsive product catalog",
-        "Secure payment processing",
-        "User authentication system",
-        "Search and filter functionality",
-        "Cart and wishlist management",
-        "Order tracking API",
-      ],
-      visuals: "",
-      techAndTools: ["React", "Node", "MongoDB", "Stripe"],
-      category: "Full-Stack",
-    },
-    {
-      title: "TaskMaster Mobile App",
-      description:
-        "Designed a responsive front-end for a productivity app, focusing on intuitive task management and user engagement.",
-      impact:
-        "Gained 5,000 downloads in the first month with a 4.7/5 rating, improving user productivity.",
-      features: [
-        "Interactive task interface",
-        "Calendar UI integration",
-        "Custom animations",
-        "Dark mode toggle",
-        "Responsive layouts",
-        "Notification settings",
-      ],
-      visuals: "",
-      techAndTools: ["Flutter", "Dart", "HTML", "CSS"],
-      category: "Frontend",
-    },
-    {
-      title: "Inventory Management API",
-      description:
-        "Developed a secure back-end API for a retail inventory system, enabling efficient stock tracking and updates.",
-      impact:
-        "Reduced inventory errors by 30% and supported real-time updates for 50+ retail stores.",
-      features: [
-        "RESTful API endpoints",
-        "Database optimization",
-        "User role authentication",
-        "Data validation",
-        "Error handling",
-        "Scalable architecture",
-      ],
-      visuals: "",
-      techAndTools: ["Node", "Express", "PostgreSQL", "Docker"],
-      category: "Backend",
-    },
-    {
-      title: "Portfolio Website",
-      description:
-        "Built a personal portfolio website showcasing projects with a dynamic front-end and content management back-end.",
-      impact:
-        "Increased client inquiries by 25% and provided a scalable platform for showcasing 10+ projects.",
-      features: [
-        "Dynamic project filtering",
-        "Responsive design",
-        "Content management system",
-        "SEO optimization",
-        "Contact form integration",
-        "Database-driven project storage",
-      ],
-      visuals: "",
-      techAndTools: ["React", "Express", "MongoDB", "Tailwind"],
-      category: "Full-Stack",
-    },
-  ];
-
-  const [selectedProject, setSelectedProject] = useState(projects[0]);
-
-  function handleProjectType(event) {
-    setProjectType(event.target.value);
-  }
-
-  const filteredProjects =
-    projectType === "All"
-      ? projects
-      : projects.filter((project) => project.category === projectType);
-
-  function handleSelectedProject(project) {
-    setSelectedProject(project);
-  }
-
   return (
-    <div className="mt-40 mb-40">
-      <h2 className="px-5 py-2 w-full font-main-semibold md:text-8xl sm:text-7xl text-6xl rounded-lg bg-gradient-to-r from-[hsl(0,0%,80%)] to-[hsl(0,0%,100%)] bg-clip-text text-transparent">
+    <section
+      id="projects"
+      className="mt-36 md:mt-60 px-5 md:px-10 scroll-mt-28"
+    >
+      <motion.h2
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="font-main text-6xl md:text-[5vw] text-white"
+      >
         Projects
-      </h2>
+      </motion.h2>
 
-      <div className="xl:grid grid-cols-5 grid-rows-[90px_90px_90px_90px_90px] gap-4 mt-5 md:m-15 md:mt-5">
-        <div className="col-span-1 row-span-5 col-start-1 row-start-1 rounded-lg p-3 text-[18px] overflow-scroll scrollbar">
-          {/* <select
-            value={projectType}
-            onChange={handleProjectType}
-            className="border rounded-md mb-4 px-1 font-body bg-[#2a2a2a] text-[#C8B1E4] hover:bg-[#9B72CF] hover:text-[#C8B1E4] hover:border-[#2a2a2a]"
-          >
-            <option value="All">All</option>
-            <option value="Full-Stack">Full-Stack</option>
-            <option value="Frontend">Frontend</option>
-            <option value="Backend">Backend</option>
-          </select> */}
-          <ul className="flex flex-col gap-4">
-            {filteredProjects.map((project, projectIndex) => {
-              return (
-                <li key={projectIndex}>
-                  <button
-                    className={`w-full cursor-pointer text-left px-2 py-1 border-b transition-all ${
-                      selectedProject?.title === project.title
-                        ? "text-[#ffffff]"
-                        : "text-[#ffffff60]"
-                    }`}
-                    onClick={() => handleSelectedProject(project)}
-                  >
-                    {project.title}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 0.15 }}
+        className="mt-10 flex flex-col items-start gap-6"
+      >
+        <p className="font-body text-base md:text-lg text-gray-300 leading-7">
+          Interested in what I've been building?
+          Explore my projects, experiments, and code
+          on GitHub.
+        </p>
 
-        <div className="col-span-2 row-span-1 col-start-2 row-start-1 p-4 font-body-bold text-[27px] mt-6 xl:mt-0 flex items-center justify-center text-[#ffffff] bg-[#2a2a2a50] border-b shadow-2xl">
-          <span className="text-center whitespace-nowrap overflow-hidden text-ellipsis">
-            {selectedProject?.title || "Select a project to view"}
-          </span>
-        </div>
-
-        <div className=" text-[#C8B1E4] bg-[#2a2a2a50] col-span-1 row-span-1 col-start-5 row-start-1 p-4 font-body text-[18px] mt-3 xl:mt-0 overflow-scroll scrollbar aspect-[16/9] xl:aspect-auto shadow-2xl">
-          {selectedProject?.visuals || "Select a project to view visuals"}
-        </div>
-
-        <div className=" text-[#ffffff] bg-[#2a2a2a50] shadow-2xl col-span-2 row-span-2 col-start-2 row-start-2 border-b p-4 font-body text-[18px] mt-3 xl:mt-0 overflow-scroll scrollbar">
-          <h4 className="text-[#C8B1E4]/50 text-[16px]">Description:</h4>
-          <p>
-            {selectedProject?.description ||
-              "Select a project to view description"}
-          </p>
-        </div>
-
-        <div className=" text-[#ffffff] bg-[#2a2a2a50] shadow-2xl col-span-2 row-span-2 col-start-2 row-start-4 border-b p-4 font-body text-[18px] mt-3 xl:mt-0 overflow-hidden scrollbar">
-          <h4 className="text-[#C8B1E4]/50 text-[16px]">Impact:</h4>
-          <p className="font-body-semibold">
-            {selectedProject?.impact || "Select a project to view impact"}
-          </p>
-        </div>
-
-        <div className="col-span-2 text-[#ffffff] bg-[#2a2a2a50] shadow-2xl row-span-3 col-start-4 row-start-2 border-b p-4 font-body text-[18px] mt-3 xl:mt-0 overflow-hidden scrollbar">
-          <h4 className="text-[#C8B1E4]/50 text-[16px]">Features:</h4>
-          <ul className="flex flex-col justify-around h-full pb-3">
-            {selectedProject?.features.map((feature, i) => {
-              return (
-                <li key={i}>
-                  <span className="text-lg">➤&nbsp;</span>
-                  {feature}
-                </li>
-              );
-            }) || "Select project to view features"}
-          </ul>
-        </div>
-
-        <div className="text-[#ffffff] bg-[#2a2a2a50] shadow-2xl col-span-2 row-span-1 col-start-4 row-start-5 border-b p-4 pt-2 font-body  mt-3 xl:mt-0 overflow-hidden scrollbar">
-          <h4 className="text-[#C8B1E4]/50 text-[16px]">Technologies:</h4>
-          <ul className="flex gap-1 mt-2">
-            {selectedProject?.techAndTools.map((tool, i) => {
-              return (
-                <li
-                  key={i}
-                  className="border border-[#9B72CF] rounded-lg text-[16px] px-2 py-1 text-[#ffffff]"
-                >
-                  {tool}
-                </li>
-              );
-            }) || "Select a project to view tech and tools"}
-          </ul>
-        </div>
-
-        <div className=" text-[#C8B1E4] col-span-1 row-span-1 col-start-4 row-start-1 font-body text-[18px] mt-3 xl:mt-0 scrollbar flex lg:justify-between gap-4 flex-col">
-          <a href="https://google.com/">
-            <motion.button
-              className=" rounded-lg w-full px-2 py-1 font-nav bg-[#2a2a2a] text-[#ffffff] cursor-pointer"
-              initial={{ x: 0, y: 0, boxShadow: "0px 0px 0px 0px #9B72CF" }}
-              animate={{ x: 0, y: 0, boxShadow: "0px 0px 0px 0px #9B72CF" }}
-              whileHover={{
-                x: 5,
-                y: -5,
-                backgroundColor: "#2a2a2a",
-                boxShadow: "-5px 5px 0px 0px #9B72CF",
-              }}
-              whileTap={{ x: 0, y: 0 }}
-              transition={{ stiffness: 300 }}
-            >
-              Demo&nbsp;
-              <i className="fa-solid fa-link text-lg"></i>
-            </motion.button>
-          </a>
-
-          <a href="https://google.com/">
-            <motion.button
-              className=" rounded-lg w-full px-2 py-1 font-nav bg-[#2a2a2a] text-[#ffffff] cursor-pointer"
-              initial={{ x: 0, y: 0, boxShadow: "0px 0px 0px 0px #9B72CF" }}
-              animate={{ x: 0, y: 0, boxShadow: "0px 0px 0px 0px #9B72CF" }}
-              whileHover={{
-                x: 5,
-                y: -5,
-                backgroundColor: "#2a2a2a",
-                boxShadow: "-5px 5px 0px 0px #9B72CF",
-              }}
-              whileTap={{ x: 0, y: 0 }}
-              transition={{ stiffness: 300 }}
-            >
-              Code&nbsp;
-              <i className="fa-brands fa-github"></i>
-            </motion.button>
-          </a>
-        </div>
-      </div>
-    </div>
+        <motion.a
+          href="https://github.com/anant-zsh/"
+          target="_blank"
+          rel="noopener noreferrer"
+          whileHover={{
+            x: 4,
+            y: -4,
+            backgroundColor: "rgba(34,211,238,.08)",
+            boxShadow: "-4px 4px 0px rgba(34,211,238,1)",
+          }}
+          whileTap={{
+            x: 0,
+            y: 0,
+          }}
+          transition={{ duration: 0.2 }}
+          className="inline-flex items-center gap-3 rounded-full border border-cyan-400 px-7 py-3 font-nav text-cyan-400"
+        >
+          Explore My GitHub
+          <i className="fa-brands fa-github text-lg" />
+          <i className="fa-solid fa-arrow-up-right-from-square text-xs" />
+        </motion.a>
+      </motion.div>
+    </section>
   );
 };
 

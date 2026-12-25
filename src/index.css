@@ -10,19 +10,26 @@
   --font-body: "body", sans-serif;
   --font-main-semibold: "main-semibold", sans-serif;
   --font-body-semibold: "body-semibold", sans-serif;
+  --font-main-thin: "main-thin", sans-serif;
   --font-body-bold: "body-bold", sans-serif;
 }
 
 @font-face {
   font-family: "main";
-  src: url("/fonts/Inter/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+  src: url("/fonts/clash/ClashDisplay-Variable.ttf") format("truetype");
   font-weight: bold;
 }
 
 @font-face {
   font-family: "main-semibold";
-  src: url("/fonts/Inter/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+  src: url("/fonts/clash/ClashDisplay-Variable.ttf") format("truetype");
   font-weight: 500;
+}
+
+@font-face {
+  font-family: "main-thin";
+  src: url("/fonts/clash/ClashDisplay-Variable.ttf") format("truetype");
+  font-weight: 300;
 }
 
 @font-face {
